@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "acp-test-synthetic-v1",
+  "description": "Independent expectations for the fixed reference fixture. Dynamic receipts and timestamps must be checked separately.",
+  "fixtureCounts": {"aircraft": 3, "jobs": 12, "cc3Jobs": 3, "cc4Jobs": 9},
+  "summaryCases": [
+    {
+      "caseId": "all-cc4",
+      "arguments": {},
+      "expected": {
+        "total_actual_hours": 17.75,
+        "job_count": 9,
+        "by_aircraft": [
+          {"aircraft_id": "DEMO-101", "total_actual_hours": 6.75, "job_count": 3},
+          {"aircraft_id": "DEMO-102", "total_actual_hours": 6.75, "job_count": 3},
+          {"aircraft_id": "DEMO-103", "total_actual_hours": 4.25, "job_count": 3}
+        ],
+        "source_job_ids": ["J101-02", "J101-03", "J101-04", "J102-02", "J102-03", "J102-04", "J103-02", "J103-03", "J103-04"]
+      }
+    },
+    {
+      "caseId": "inclusive-week",
+      "arguments": {"start_date": "2026-12-01", "end_date": "2026-12-07"},
+      "expected": {
+        "total_actual_hours": 12.25,
+        "job_count": 6,
+        "by_aircraft": [
+          {"aircraft_id": "DEMO-101", "total_actual_hours": 3.75, "job_count": 2},
+          {"aircraft_id": "DEMO-102", "total_actual_hours": 4.75, "job_count": 2},
+          {"aircraft_id": "DEMO-103", "total_actual_hours": 3.75, "job_count": 2}
+        ],
+        "source_job_ids": ["J101-02", "J101-03", "J102-02", "J102-03", "J103-02", "J103-03"]
+      }
+    },
+    {
+      "caseId": "one-aircraft-week",
+      "arguments": {"aircraft_id": "DEMO-102", "start_date": "2026-12-01", "end_date": "2026-12-07"},
+      "expected": {
+        "total_actual_hours": 4.75,
+        "job_count": 2,
+        "by_aircraft": [{"aircraft_id": "DEMO-102", "total_actual_hours": 4.75, "job_count": 2}],
+        "source_job_ids": ["J102-02", "J102-03"]
+      }
+    },
+    {
+      "caseId": "endpoints-included",
+      "arguments": {"start_date": "2026-12-07", "end_date": "2026-12-07"},
+      "expected": {
+        "total_actual_hours": 2.25,
+        "job_count": 1,
+        "by_aircraft": [{"aircraft_id": "DEMO-103", "total_actual_hours": 2.25, "job_count": 1}],
+        "source_job_ids": ["J103-03"]
+      }
+    },
+    {
+      "caseId": "empty-valid-window",
+      "arguments": {"start_date": "2027-01-01", "end_date": "2027-01-07"},
+      "expected": {"total_actual_hours": 0, "job_count": 0, "by_aircraft": [], "source_job_ids": []}
+    }
+  ],
+  "jobCase": {"job_id": "J102-03", "expected_actual_hours": 0.75, "expected_charge_code": "CC4", "expected_discovery_job_id": "J102-01"},
+  "errorCases": [
+    {"tool": "get_demo_job", "arguments": {"job_id": "DOES-NOT-EXIST"}, "expected": "structured unknown-job error"},
+    {"tool": "get_demo_rework_summary", "arguments": {"aircraft_id": "DEMO-999"}, "expected": "structured unknown-aircraft error"},
+    {"tool": "get_demo_rework_summary", "arguments": {"start_date": "2026-12-08", "end_date": "2026-12-01"}, "expected": "structured invalid-range error"},
+    {"tool": "get_demo_rework_summary", "arguments": {"start_date": "2026-02-30"}, "expected": "structured invalid-date error"}
+  ]
+}
