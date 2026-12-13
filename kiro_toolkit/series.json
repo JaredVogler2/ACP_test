@@ -1,0 +1,12 @@
+[
+  {"id":"00","phase":"Setup","name":"Offline foundation","slug":"foundation","kind":"support"},
+  {"id":"01a","phase":"Task Planner","name":"Task Planner","slug":"task-planner","kind":"workflow"},
+  {"id":"01b","phase":"Task Planner","name":"Review Router","slug":"review-router","kind":"tool"},
+  {"id":"02a","phase":"Tool Selection","name":"Tool Name Coach","slug":"tool-name-coach","kind":"tool"},
+  {"id":"02b","phase":"Tool Selection","name":"Compact Answers","slug":"compact-answers","kind":"tool"},
+  {"id":"03","phase":"Work Notebook","name":"Work Notebook","slug":"work-notebook","kind":"tool"},
+  {"id":"04","phase":"Intelligent Tests","name":"Requirement Pairs","slug":"requirement-pairs","kind":"tool"},
+  {"id":"05a","phase":"Verification","name":"Evidence Check","slug":"evidence-check","kind":"tool"},
+  {"id":"05b","phase":"Verification","name":"Run Scorecard","slug":"run-scorecard","kind":"tool"},
+  {"id":"06","phase":"Final Answer","name":"Final Answer","slug":"final-answer","kind":"workflow"}
+]

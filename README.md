@@ -1,10 +1,14 @@
-# ACP Test — Kiro, GovCloud, and MCP
+# ACP Test for Kiro, GovCloud and MCP
 
 A staged build prompt series for a small application that controls the Kiro agent through **Agent Client Protocol (ACP)** and lets that agent call **Model Context Protocol (MCP)** tools.
 
 **This repository currently contains the build instructions and reference fixtures. The application is to be implemented by running the prompts in order.**
 
-## Start here
+## Build the Kiro coding toolkit
+
+For the five-step coding workflow, start with [the message to give Kiro](kiro_toolkit/START-HERE.md) or browse [all seven tools and their build prompts](kiro_toolkit/README.md). This separate series works from the prompt-only checkout. It covers task planning, tool selection, a work notebook, intelligent tests and verification before the final answer. Each stage stops for review. Experimental integrations stay off.
+
+## Start the original ACP browser application
 
 1. Open this repository in your coding environment.
 2. Read [the prompt runner instructions](prompt_build_series/README.md).
